@@ -68,7 +68,9 @@ One user tested public preview `v0.1.0-preview.1` on Windows 11 with driver 621.
 | TF32 | 28.78 → 47.21 | 34.77 → 58.82 |
 | Ordinary FP32 | 19.51 → 19.25 | 25.31 → 24.96 |
 
-Dense tensor GEMM throughput was **1.64–1.89× baseline** on this system. The user's IQ4_XS quantized MoE model decoded at 69.4 → 68.3 tokens/s, and warm LTX-2.5 INT8 video generation took 24.3 → 25.4 seconds (median of three unlocked runs). Neither workload showed a speedup in these tests. This report covers desktop cards. An unlock on the RTX 3080 Laptop GPU remains unconfirmed.
+Dense tensor GEMM throughput was **1.64–1.89× baseline** on this system. The user's IQ4_XS quantized MoE model decoded at 69.4 → 68.3 tokens/s, and warm LTX-2.5 INT8 video generation took 24.3 → 25.4 seconds (median of three unlocked runs). Neither workload showed a speedup in these tests. These measurements are from two desktop RTX 3090 cards.
+
+**RTX 3080 Laptop GPU — community success report.** The maintainer reads a separate comment (“this work on 3080 mobile”) as reporting a successful unlock. The comment gives no laptop model, loader log, or benchmark results.
 
 ### Operating cautions
 
