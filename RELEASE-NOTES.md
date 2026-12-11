@@ -1,5 +1,7 @@
 # RTX OneUSB public preview
 
+> **League of Legends / Riot Vanguard:** Compatibility is not guaranteed, including with Secure Boot ON. Testing encountered boot-policy/device-verification errors. Stock Windows boot does not remove an enrolled custom certificate. Read the [Vanguard warning](USER-GUIDE.md#league-of-legends-and-riot-vanguard) before installation.
+
 USB and internal-disk packages now both detect Secure Boot ON/OFF automatically.
 
 Earlier separate USB ON/OFF paths successfully unlocked two RTX 3090s and entered Windows automatically on one PC. Internal AUTO also has ON hardware evidence for both GPUs, Windows return and benchmarks. Both AUTO packages have completed compilation, host/regression and EFI-signature validation.

@@ -2,7 +2,11 @@
 
 **Windows에서 듀얼 GPU 언락 준비를 한 실행 파일로. USB와 내장 디스크, 두 가지 설치 방식을 제공합니다.**
 
+> **롤·Riot Vanguard 경고:** 호환성을 보장하지 않습니다. Secure Boot가 켜져 있고 EFI 서명이 정상이어도 Vanguard가 부팅 정책을 거부할 수 있습니다. 테스트 중 `VAN: STATUS_SB_POLICY`와 `VAN: RESTRICTION: 3`가 관측됐습니다. 순정 Windows로 부팅하거나 USB를 빼도 BIOS에 추가한 인증서는 남습니다. 롤의 안정적인 이용이 필수라면 기존 정상 구성을 유지하고, 이 도구와의 호환을 전제로 설치하지 마세요. [Vanguard 경고·복구 안내](USER-GUIDE.ko.md#롤과-riot-vanguard)를 먼저 읽으세요.
+
 RTX OneUSB는 PC·GPU 확인, 필요한 자산 준비, 기존 파일 백업, Windows 준비 파일 생성과 설치를 연결하는 공개 프리뷰입니다. 부팅 후 진단과 독립 비교를 통과하면 사용자가 U로 언락을 요청하고 Windows로 인계합니다. Windows에서 설치 버튼을 누르는 것만으로 언락되지는 않습니다.
+
+**처음 사용한다면 [상세 사용 안내](USER-GUIDE.ko.md)를 먼저 읽으세요.** 패키지 선택·사전 준비·인증서·설치·첫 진단·U 입력·결과 해석·오류 복구·제거까지 설명합니다. [English guide](USER-GUIDE.md).
 
 **기존 USB Secure Boot ON·OFF 경로에서 한 PC의 듀얼 RTX 3090 언락과 Windows 자동 진입에 성공했고, AUTO 통합본의 컴파일·호스트·회귀·서명 검증을 완료했습니다.** 내장 AUTO EFI도 Secure Boot ON에서 두 카드 언락·Windows 복귀·같은 부팅 벤치마크를 확인했습니다.
 
@@ -36,3 +40,33 @@ ZIP을 각각 다른 폴더에 풀고 START-HERE.ko.md를 읽으세요. 두 설�
 공개 인증서와 복구 안내가 들어 있는 `SecureBoot-Recovery` 폴더를 별도 FAT32 USB에 복사하고 해시를 확인하세요. 개인 키/PFX는 넣지 않습니다. [인증서 제거·기본 키 복원·재등록 안내](SECURE-BOOT-KEY-RECOVERY.ko.md)를 먼저 읽으세요.
 
 각 다운로드에는 대응 소스와 고정된 의존성 소스가 `rtx-oneusb-installer-source.zip`에 포함됩니다. [릴리스 다운로드](https://github.com/GoatNamYSN/RTX-OneUSB/releases/tag/v0.1.0-preview.1) · [SHA256 확인](SHA256SUMS.txt)
+
+## 현재 제공하는 기능
+
+| 기능 | 현재 동작 |
+|---|---|
+| Windows 설치 | Setup EXE 실행에 별도 Python·컴파일러 설치 불필요 |
+| USB 준비 | 기존 FAT32 USB 백업·복사·해시 확인. 포맷하지 않음 |
+| 내장 준비 | 기존 ESP에 검증 후 파일 배치, 부팅 등록은 별도. 파티션 생성하지 않음 |
+| Secure Boot AUTO | ON/OFF 판별과 별도 기준 유지. 키 등록·BIOS 변경하지 않음 |
+| 화면 카드 선택 | 해제·Windows 인계 순서를 위한 선택. 게임용 GPU 설정과 다름 |
+| 실제 언락 | UEFI 진단·비교 후 U로 요청 |
+| 내장 제거 | 영수증과 일치하는 전용 파일·항목 대상. 실제 제거 실기는 미검증 |
+| 업데이트·상시 적용 | 정식 제자리 업데이트·원클릭 이전 버전 복원·매 부팅 무인 적용은 없음 |
+
+EFI는 Microsoft 서명이 아닌 자체 서명을 사용합니다. 공개 인증서를 펌웨어가 신뢰하는 것과 안티치트가 허용하는 것은 별개입니다. Windows 설치 EXE의 Authenticode 미서명과도 구분하세요.
+
+## 실측 결과와 한계
+
+x4 RTX 3090에서 FP16 텐서 GEMM **68.71 → 122.63 TFLOPS, 약 +78.48%**를 기록했습니다. 첫 값은 언락 시도 뒤 재시작한 것으로 판단된 부팅의 언락 전 수준 관측이며, 순정 부팅에서 확보한 통제 기준은 아닙니다. x16 카드에는 언락 전 기준이 없습니다.
+
+내장 AUTO ON에서는 카드별 3회 측정으로 **x4 123.48 / 화면 x16 122.19 TFLOPS**를 기록했습니다. x16은 사용자 프로그램을 유지한 참고 측정입니다. 게임 성능 향상이나 다른 언락 도구 대비 우위를 뜻하지 않습니다. [측정 설명](USER-GUIDE.ko.md#실제-측정과-검증-범위)과 [검증 범위](VALIDATION.ko.md)를 확인하세요.
+
+## 안내 문서
+
+- [단계별 사용·결과 해석·실패 복구](USER-GUIDE.ko.md)
+- [기존 설치·복구 요약](INSTALL-AND-RECOVERY.ko.md)
+- [인증서 제거·기본 키 복원·재등록](SECURE-BOOT-KEY-RECOVERY.ko.md)
+- [실기 확인 항목과 미검증 항목](VALIDATION.ko.md)
+
+상세 웹 안내는 기존 다운로드 안의 문서를 보충합니다. 실행 파일과 다운로드 ZIP은 그대로이며, 이 설명 추가가 새 기능 구현이나 새 실기 검증을 뜻하지 않습니다.

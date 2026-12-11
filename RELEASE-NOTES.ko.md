@@ -1,5 +1,7 @@
 # RTX OneUSB 공개 프리뷰
 
+> **롤·Riot Vanguard:** Secure Boot ON에서도 호환을 보장하지 않습니다. 테스트에서 부팅 정책·장치 검증 오류가 관측됐습니다. 순정 Windows로 부팅해도 추가 인증서는 제거되지 않습니다. 설치 전 [Vanguard 경고](USER-GUIDE.ko.md#롤과-riot-vanguard)를 확인하세요.
+
 USB용과 내장용 두 패키지를 제공합니다. 둘 다 Secure Boot ON·OFF를 자동 판별합니다.
 
 - 기존 USB ON·OFF 경로에서 한 PC의 듀얼 RTX 3090 언락과 Windows 자동 진입에 성공했습니다.
