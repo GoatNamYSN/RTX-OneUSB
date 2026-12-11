@@ -46,6 +46,15 @@ The EFI is self-signed, not Microsoft-signed. Firmware trust in the supplied pub
 
 ## Measured results, with limits
 
+**Four successful unlock cases: one tested by the project team and three reported by users.**
+
+| Source | GPU configuration | Evidence |
+|---|---|---|
+| Project test | Two desktop RTX 3090s | Both cards unlocked in one Windows 11 PC, with per-card benchmarks |
+| User report 1 | Two desktop RTX 3090s | USB AUTO verification passed on both cards; the user provided before-and-after benchmarks |
+| User report 2 | RTX 3080 Laptop GPU | User-reported mobile GPU unlock |
+| User report 3 | RTX 4090 and RTX 3080 Ti | One user reported unlocking both cards. Counted as one report; the comment did not specify whether they were in the same PC |
+
 ### Project measurements · dual RTX 3090
 
 | RTX 3090 | Dec 11 baseline | Nov 14 USB unlock | Difference |
@@ -69,8 +78,6 @@ One user tested public preview `v0.1.0-preview.1` on Windows 11 with driver 621.
 | Ordinary FP32 | 19.51 → 19.25 | 25.31 → 24.96 |
 
 Dense tensor GEMM throughput was **1.64–1.89× baseline** on this system. The user's IQ4_XS quantized MoE model decoded at 69.4 → 68.3 tokens/s, and warm LTX-2.5 INT8 video generation took 24.3 → 25.4 seconds (median of three unlocked runs). Neither workload showed a speedup in these tests. These measurements are from two desktop RTX 3090 cards.
-
-A user reported a successful unlock on an **RTX 3080 Laptop GPU**.
 
 ### Operating cautions
 
