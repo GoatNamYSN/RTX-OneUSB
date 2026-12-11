@@ -46,9 +46,34 @@ The EFI is self-signed, not Microsoft-signed. Firmware trust in the supplied pub
 
 ## Measured results, with limits
 
-One x4 RTX 3090 recorded FP16 tensor GEMM at **68.71 → 122.63 TFLOPS (+78.48%)**. The earlier value is an observed locked-level result after a suspected restart following an unlock attempt, not a controlled stock-boot baseline. No pre-unlock baseline exists for the x16 card.
+### Project measurements · dual RTX 3090
 
-The internal AUTO ON run measured **123.48 TFLOPS on x4 and 122.19 TFLOPS on display x16**, with three trials per card. Background applications remained on x16. These numbers do not establish gaming gains or superiority over another unlocker. See the [measurement explanation](USER-GUIDE.md#measurements-and-validation) and [validation scope](VALIDATION.md).
+| RTX 3090 | Dec 11 baseline | Nov 14 USB unlock | Difference |
+|---|---:|---:|---:|
+| x4 | 68.34 TFLOPS | 123.36 TFLOPS | +80.5% |
+| x16 | 70.00 TFLOPS | 122.18 TFLOPS | +74.6% |
+
+Each value is the median of three per-card 4096×4096 FP16 GEMM trials with FP32 accumulation on the same Windows 11 PC, using the same binary, driver 621.24, 285 W limit and CUDA/cuBLAS 12.6. The operator reported that the unlock was not applied for the baseline boot. Starting utilization and VRAM on x16 were 10% and 4,984 MiB at baseline versus 0% and 2,059 MiB in the USB unlock run. The operator also observed faster model training and inference in use; workload timings and throughput were not recorded.
+
+Our separate internal-install run with Secure Boot on measured 123.48 TFLOPS on x4 and 122.19 TFLOPS on display x16.
+
+### User field report · dual RTX 3090, USB AUTO
+
+One user tested public preview `v0.1.0-preview.1` on Windows 11 with driver 621.47 and Secure Boot off. They measured the baseline after a cold boot without USB and reported `all_verified=true` for both cards after the USB unlock. These are their same-day PyTorch medians from three runs per card. The project team has not independently reviewed the raw logs.
+
+| GEMM (TFLOPS) | GPU 0 baseline → unlocked | GPU 1 baseline → unlocked |
+|---|---:|---:|
+| FP16 | 56.57 → 107.14 | 69.06 → 116.43 |
+| BF16 | 59.38 → 100.80 | 69.51 → 117.91 |
+| TF32 | 28.78 → 47.21 | 34.77 → 58.82 |
+| Ordinary FP32 | 19.51 → 19.25 | 25.31 → 24.96 |
+
+Dense tensor GEMM throughput was **1.64–1.89× baseline** on this system. The user's IQ4_XS quantized MoE model decoded at 69.4 → 68.3 tokens/s, and warm LTX-2.5 INT8 video generation took 24.3 → 25.4 seconds (median of three unlocked runs). Neither workload showed a speedup in these tests. This report covers desktop cards. An unlock on the RTX 3080 Laptop GPU remains unconfirmed.
+
+### Operating cautions
+
+- **BCD settings-change refusal** — This user repeatedly saw `field=key-removed`. First check that the current Windows boot configuration is the one you intend to use. In this case, rerunning `Prepare-USB.ps1` from the same USB in Windows on the target PC captured a fresh BCD reference. Both cards then passed verification. If the change is unexpected, preserve the existing records and investigate it first.
+- **Display GPU near its VRAM limit** — The user reported one `0x116` blue screen while an inference engine occupied about 23.7 of 24.5 GB on the GPU driving the monitor. On a similar setup, reduce the engine's VRAM use or move the workload to the secondary GPU. This single event does not establish the cause or a safe VRAM threshold.
 
 ## Help and recovery
 
